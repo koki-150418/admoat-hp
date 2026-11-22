@@ -24,12 +24,12 @@
 
 ## コラム（Meta広告の解説）
 
-- [店舗のMeta広告の始め方【完全版】](https://admoat.net/column-meta-ads-start-guide.dc.html): 初心者向けに、基礎知識・運用戦略・広告制作・アカウント設計・公開と改善の5ステップで解説（YouTube動画の記事版）
+- [店舗のMeta広告とは？集客に向いている理由と始め方【完全版】](https://admoat.net/column-meta-ads-start-guide.dc.html): 初心者向けに、基礎知識・運用戦略・広告制作・アカウント設計・公開と改善の5ステップで解説（YouTube動画の記事版）
 - [コラム一覧](https://admoat.net/blog.dc.html): 用語・計測の基本、業種別の集客、クリエイティブ、予約導線、内製化の進め方など
 - [CPAとは](https://admoat.net/column-cpa.dc.html)
 - [LTVとは](https://admoat.net/column-ltv.dc.html)
 - [Meta広告の学習期間とは](https://admoat.net/column-learning-phase.dc.html)
-- [Meta広告の内製化](https://admoat.net/column-meta-ads-inhouse.dc.html)
+- [店舗のMeta広告を内製化する方法](https://admoat.net/column-meta-ads-inhouse.dc.html): 始める前に決める5つのこと、6ヶ月の進め方、担当者が身につける順番
 - [Meta広告の伴走支援とは](https://admoat.net/column-meta-ads-banso.dc.html)
 - [Meta広告の内製化支援会社の選び方](https://admoat.net/column-meta-ads-inhouse-support-company.dc.html): 支援が終わったときに社内に残るもので比べる考え方と、契約前に確かめる7つのこと
 - [伴走型の広告代理店とは](https://admoat.net/column-banso-type-ad-agency.dc.html): Web広告・SNS広告で「伴走型」の中身を確かめる6つの質問
