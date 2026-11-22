@@ -13,6 +13,7 @@
 
 - [Meta広告伴走支援サービス](https://admoat.net/accompaniment-support.dc.html): 店舗の集客・求人広告を内製化するための6ヶ月の個別支援
 - [トップページ（料金・よくある質問）](https://admoat.net/): サービスの全体像、料金、よくある質問
+- [広告用ショート動画の制作](https://admoat.net/short-video/): 広告に使う縦型ショート動画の制作（1本3,333円〜）
 - [無料相談・お問い合わせ](https://admoat.net/contact.dc.html)
 
 ## 事例
@@ -30,6 +31,9 @@
 - [Meta広告の学習期間とは](https://admoat.net/column-learning-phase.dc.html)
 - [Meta広告の内製化](https://admoat.net/column-meta-ads-inhouse.dc.html)
 - [Meta広告の伴走支援とは](https://admoat.net/column-meta-ads-banso.dc.html)
+- [Meta広告の内製化支援会社の選び方](https://admoat.net/column-meta-ads-inhouse-support-company.dc.html): 支援が終わったときに社内に残るもので比べる考え方と、契約前に確かめる7つのこと
+- [伴走型の広告代理店とは](https://admoat.net/column-banso-type-ad-agency.dc.html): Web広告・SNS広告で「伴走型」の中身を確かめる6つの質問
+- [札幌でMeta広告を外注・相談するときの選び方](https://admoat.net/column-sapporo-meta-ads-agency.dc.html)
 
 ## 会社情報
 
