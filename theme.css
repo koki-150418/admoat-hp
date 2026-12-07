@@ -163,3 +163,6 @@ html body .btn:not(#z),html body .eyebrow:not(#z),html body .hdr .cta:not(#z),ht
 
 /* ボタンの文字の下線を消す（2026-12-07） */
 html body .btn,html body .hdr .cta,html body .formbtn{text-decoration:none !important;}
+
+/* 下のオレンジの相談欄の見出しを白に（黒は見づらい）2026-12-07 */
+html body .ctaband h2,html body .ctaband .disp{color:#fff !important;}
