@@ -1,0 +1,8 @@
+/* 全ページの書体（2026-12-07）
+   見出しも本文も、パソコン・スマホにもともと入っているゴシックにそろえる。
+   明朝＋Noto Sans の組み合わせと、広すぎる字のすき間は「AIっぽい」ので使わない。
+   :not(#z) は、各ページの中の書体指定より強く効かせるためのもの。 */
+html body,html body *:not(#z){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,sans-serif !important;}
+html body{letter-spacing:.02em !important;}
+html body h1:not(#z),html body h2:not(#z),html body h3:not(#z),html body .disp:not(#z){font-weight:700 !important;letter-spacing:.02em !important;}
+html body .btn:not(#z),html body .eyebrow:not(#z),html body .hdr .cta:not(#z),html body .lnk:not(#z),html body .hdr .bmark:not(#z),html body .formbtn:not(#z){letter-spacing:.04em !important;}
