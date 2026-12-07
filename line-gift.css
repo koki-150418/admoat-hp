@@ -1,12 +1,12 @@
 /* 公式LINE登録特典（アカウント設計マニュアル）の案内枠。トップページとコラムで共通 */
 .linegift{padding:72px 0;background:#F3EFE8;}
-.linegift .lg-card{max-width:720px;margin:0 auto;background:#fff;border:1px solid #E1DACE;border-top:4px solid #06C755;padding:40px 44px;text-align:center;box-sizing:border-box;}
-.linegift .lg-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#06C755;padding:5px 14px;border-radius:999px;letter-spacing:0.04em;}
+.linegift .lg-card{max-width:720px;margin:0 auto;background:#fff;border:1px solid #E1DACE;padding:40px 44px;text-align:center;box-sizing:border-box;}
+.linegift .lg-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#3E6B55;padding:5px 14px;border-radius:999px;letter-spacing:0.04em;}
 .linegift .lg-title{margin:18px 0 0;font-family:'Noto Serif JP','Shippori Mincho B1',serif;font-weight:500;font-size:26px;line-height:1.6;color:#211C17;word-break:keep-all;overflow-wrap:anywhere;}
 .linegift .lg-lead{margin:16px auto 0;max-width:520px;font-size:15px;line-height:2;color:#5A544C;word-break:keep-all;overflow-wrap:anywhere;}
 .linegift .lg-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;max-width:520px;margin:22px auto 0;padding:18px 22px;list-style:none;background:#FAF8F4;text-align:left;font-size:14px;line-height:1.8;color:#211C17;word-break:keep-all;overflow-wrap:anywhere;}
-.linegift .lg-list li::before{content:"✓";color:#06C755;font-weight:700;margin-right:8px;}
-.linegift .lg-btn{display:inline-block;margin-top:28px;padding:17px 40px;background:#06C755;color:#fff;font-size:16px;font-weight:700;letter-spacing:0.06em;text-decoration:none;border-radius:999px;box-shadow:0 4px 0 #04A146;}
+.linegift .lg-list li::before{content:"✓";color:#3E6B55;font-weight:700;margin-right:8px;}
+.linegift .lg-btn{display:inline-block;margin-top:28px;padding:17px 40px;background:#3E6B55;color:#fff;font-size:16px;font-weight:700;letter-spacing:0.06em;text-decoration:none;border-radius:999px;box-shadow:0 4px 0 #2C4F3E;}
 .linegift .lg-btn:hover{opacity:0.9;}
 .linegift .lg-note{margin:12px 0 0;font-size:12.5px;color:#6F6860;}
 @media (max-width:600px){
@@ -20,16 +20,16 @@
 
 /* 記事の途中に置く広告バナー風の案内（全体がリンク） */
 .lgb{margin:8px 0 40px;}
-.lgb a.lgb-link{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:0;text-decoration:none;color:#211C17;background:linear-gradient(135deg,#ECFAF1 0%,#FFFFFF 70%);border:2px solid #06C755;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(6,199,85,.15);transition:transform .15s,box-shadow .15s;}
+.lgb a.lgb-link{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:0;text-decoration:none;color:#211C17;background:linear-gradient(135deg,#F2F5F3 0%,#FFFFFF 70%);border:2px solid #3E6B55;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(6,199,85,.15);transition:transform .15s,box-shadow .15s;}
 .lgb a.lgb-link:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(6,199,85,.22);}
 .lgb-img{position:relative;display:block;padding:14px 0 14px 14px;}
-.lgb-img img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #D7E9DD;box-shadow:0 4px 12px rgba(0,0,0,.12);}
+.lgb-img img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #DCE5DF;box-shadow:0 4px 12px rgba(0,0,0,.12);}
 .lgb-free{position:absolute;left:4px;top:4px;width:54px;height:54px;border-radius:50%;background:#E53935;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 3px 8px rgba(0,0,0,.2);}
 .lgb-txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;word-break:keep-all;overflow-wrap:anywhere;}
-.lgb-badge{align-self:flex-start;font-size:12px;font-weight:700;color:#06C755;border:1px solid #06C755;background:#fff;padding:3px 10px;border-radius:999px;}
+.lgb-badge{align-self:flex-start;font-size:12px;font-weight:700;color:#3E6B55;border:1px solid #3E6B55;background:#fff;padding:3px 10px;border-radius:999px;}
 .lgb-title{font-size:20px;font-weight:700;line-height:1.5;color:#211C17;}
 .lgb-sub{font-size:13px;line-height:1.8;color:#5A544C;}
-.lgb-btn{margin-top:4px;display:block;text-align:center;background:#06C755;color:#fff;font-size:15px;font-weight:700;padding:12px 10px;border-radius:999px;box-shadow:0 3px 0 #04A146;}
+.lgb-btn{margin-top:4px;display:block;text-align:center;background:#3E6B55;color:#fff;font-size:15px;font-weight:700;padding:12px 10px;border-radius:999px;box-shadow:0 3px 0 #2C4F3E;}
 @media (max-width:600px){
  .lgb a.lgb-link{grid-template-columns:1fr;}
  .lgb-img{padding:14px 14px 0;}
@@ -42,7 +42,7 @@
 .lgs{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #E1DACE;box-shadow:0 -6px 18px rgba(0,0,0,.08);font-family:'Noto Sans JP',sans-serif;}
 .lgs-txt{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.5;color:#211C17;word-break:keep-all;overflow-wrap:anywhere;}
 .lgs-txt b{display:block;font-size:12px;color:#E53935;}
-.lgs-btn{flex:none;text-decoration:none;background:#06C755;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 3px 0 #04A146;white-space:nowrap;}
+.lgs-btn{flex:none;text-decoration:none;background:#3E6B55;color:#fff;font-size:14px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 3px 0 #2C4F3E;white-space:nowrap;}
 .lgs-x{flex:none;width:28px;height:28px;border:0;background:transparent;color:#8A8278;font-size:20px;line-height:1;cursor:pointer;padding:0;}
 @media (min-width:761px){
  .lgs{left:auto;right:20px;bottom:20px;width:360px;border:1px solid #E1DACE;border-radius:12px;padding:14px 14px 14px 16px;}
