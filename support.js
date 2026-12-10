@@ -1601,3 +1601,99 @@
     throw err;
   });
 })();
+
+/* ===== スマホで「言葉の途中」で改行しないための仕組み（2026-12-10） =====
+   見出しや短い文の中に「ここなら折り返してよい」という目印（<wbr>）を、
+   言葉のまとまり（〜の／〜を／、。のあと など）ごとに入れる。
+   実際に目印の所だけで折り返すのは、スマホ幅のときだけ（responsive.css 側）。
+   パソコン表示の見た目は変わらない。上のメニュー（header）には触らない。 */
+(function(){
+  if (typeof Intl === "undefined" || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter("ja", { granularity: "word" });
+  var HIRA = /^[ぁ-ゟー]+$/;
+  var OPEN = /^[「『（(［【〈《“]/;
+  var PUNCT = /[、。，．！？!?：:」』）)］】〉》・／\/｜|…〜~＝=÷×＋→]$/;
+  var JA = /[぀-ヿ㐀-鿿]/;
+  var SKIP = { SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1, INPUT:1, SELECT:1, OPTION:1, CODE:1, PRE:1, SVG:1, HEADER:1, BUTTON:1 };
+  var done = new WeakSet();
+  var PART = /^(を|に|が|は|で|と|も|へ|の|や|から|まで|より|ので|には|では|とは|にも|でも|への|との|での)$/;
+  // ひらがなの言葉の前で区切ってよい助詞（「分から｜なくても」のような誤りを防ぐため、まぎらわしいものは除く）
+  var PART2 = /^(を|が|は|に|へ|や|まで|には|では|とは|にも|でも)$/;
+  var CLOSE = /[」』）)］】〉》]$/;
+  var LAT = /[A-Za-z0-9]$/;
+  function cut(t){
+    var s = Array.from(seg.segment(t), function(x){ return x.segment; });
+    var ph = [], cur = [];
+    for (var i = 0; i < s.length; i++){
+      var w = s[i], p = s[i-1] || "", br = false;
+      if (cur.length){
+        if (OPEN.test(w) && !OPEN.test(p)) br = true;
+        else if (PUNCT.test(p) && !PUNCT.test(w.charAt(0)) && !OPEN.test(p) && !(CLOSE.test(p) && HIRA.test(w))) br = true;
+        else if (HIRA.test(p) && !/^[おご]$/.test(p) && !PUNCT.test(w.charAt(0)) && !/^\s/.test(w) &&
+                 (!HIRA.test(w) || (PART2.test(p) && !PART.test(w) && (w.length >= 2 || /^[おご]$/.test(w))))) br = true;
+      }
+      if (br){ ph.push(cur); cur = []; }
+      cur.push(w);
+    }
+    if (cur.length) ph.push(cur);
+    // 長すぎるまとまり（10文字以上）は、名詞と名詞の切れ目でも折り返せるようにする
+    var out = [];
+    ph.forEach(function(c){
+      if (c.join("").length <= 9){ out.push(c.join("")); return; }
+      var buf = "";
+      c.forEach(function(w, i){
+        var p = c[i-1];
+        if (buf && p && !HIRA.test(w) && !PUNCT.test(w.charAt(0)) && !HIRA.test(p) && !LAT.test(p) &&
+            !/^[0-9０-９]/.test(w) && !OPEN.test(p)){ out.push(buf); buf = ""; }
+        buf += w;
+      });
+      out.push(buf);
+    });
+    // 最後のまとまりが2文字以下（「応用」「完了」など）なら、1つ前とくっつけて1行に残らないようにする
+    if (out.length > 1 && out[out.length - 1].replace(/[、。，．！？!?」』）)\s]/g, "").length <= 2){
+      var last = out.pop(); out[out.length - 1] += last;
+    }
+    // 「。」「？」などが行の頭に1文字だけ落ちないよう、直前の文字とくっつける（見えない文字 U+2060）
+    return out.map(function(x){ return x.replace(/([^、。，．！？!?」』）)｜・／：\s])([、。，．！？!?」』）)｜・／：]+)$/, "$1\u2060$2"); });
+  }
+  function skipped(el){
+    for (var e = el; e && e !== document.body; e = e.parentElement){
+      if (SKIP[e.tagName] || SKIP[(e.tagName || "").toUpperCase()]) return true;
+      if (e.isContentEditable) return true;
+    }
+    return false;
+  }
+  function run(root){
+    var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())){
+      if (done.has(n) || n.nodeValue.length < 6 || !JA.test(n.nodeValue)) continue;
+      var el = n.parentElement;
+      if (!el || skipped(el)) continue;
+      list.push(n);
+    }
+    list.forEach(function(n){
+      var el = n.parentElement, parts = cut(n.nodeValue);
+      done.add(n);
+      if (!el.hasAttribute("data-ph")){
+        var len = (el.textContent || "").length, cs = getComputedStyle(el);
+        el.setAttribute("data-ph", (len <= 140 || cs.textAlign === "center" || /^H[1-6]$/.test(el.tagName)) ? "1" : "long");
+      }
+      if (parts.length < 2) return;
+      // もとの文字の入れ物は残し、うしろに続きを足していく
+      n.nodeValue = parts[0];
+      var ref = n.nextSibling;
+      for (var i = 1; i < parts.length; i++){
+        el.insertBefore(document.createElement("wbr"), ref);
+        var t = document.createTextNode(parts[i]); done.add(t);
+        el.insertBefore(t, ref);
+      }
+    });
+  }
+  var timer = null;
+  function later(){ clearTimeout(timer); timer = setTimeout(function(){ run(document.body); }, 120); }
+  function start(){
+    later();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

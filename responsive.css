@@ -130,3 +130,37 @@
   /* --- company page: label/value rows stack instead of a cramped 200px column --- */
   .rowgrid { grid-template-columns: 1fr !important; gap: 6px !important; }
 }
+
+/* ===== スマホの改行と細部の調整（2026-12-10） =====
+   support.js の最後が、言葉のまとまりごとに折り返しの目印（<wbr>）を入れる。
+   data-ph="1"（見出し・短い文・中央寄せの文）は、目印の所だけで折り返す。
+   長い本文（data-ph="long"）はふつうに折り返し、最後の行が1〜2文字にならないようにする。 */
+@media (max-width: 768px) {
+  [data-ph="1"] { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+  h1, h2, h3, h4, summary { text-wrap: balance; }
+  p, li, dd, td, [data-ph="long"] { text-wrap: pretty; line-break: strict; }
+
+  /* よくある質問：2行目が「Q.」の下にもぐらないように、文字の頭をそろえる */
+  .faq summary { padding-left: 54px !important; padding-right: 46px !important; }
+  .faq summary::after { right: 18px !important; }
+
+  /* 表の見出し（「実施内容」など）が1文字ずつ縦に並ばないようにする */
+  th { word-break: keep-all; }
+  .faq summary::before { position: absolute; left: 22px; top: 22px; margin: 0 !important; }
+
+  /* 料金：「税別／月」が2行に割れない・合計金額がせまい画面で折れない */
+  .pbig small { white-space: nowrap; }
+  .ptotal strong { font-size: clamp(22px, 7vw, 28px) !important; white-space: nowrap; }
+
+  /* トップの代表メッセージ欄：写真用の空き枠が上に余白を作るので、スマホでは消す */
+  .msg > div:empty { display: none !important; }
+
+  /* 「数字を見る → 施策を決める → 結果を振り返る」：縦に並ぶので、矢印を下向きにする */
+  .steps { flex-direction: column !important; gap: 0 !important; font-size: 0 !important; }
+  .steps b { font-size: 15px; position: relative; }
+  .steps b + b { margin-top: 30px; }
+  .steps b + b::before {
+    content: "↓"; position: absolute; left: 50%; top: -27px; transform: translateX(-50%);
+    font-size: 15px; color: #C2410C; font-weight: 700;
+  }
+}
