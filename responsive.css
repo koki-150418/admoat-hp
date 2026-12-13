@@ -164,3 +164,19 @@
     font-size: 15px; color: #C2410C; font-weight: 700;
   }
 }
+
+/* ===== スマホ：ファーストビューより下は中央揃え（2026-12-13） =====
+   各ページの main の中で、2つ目以降の section（＝ファーストビューより下）の文字を中央にそろえる。
+   並び方に意味がある所（箇条書き・よくある質問・表・入力欄）と、
+   コラムや事例の本文（.body の長い文章）は読みやすさのため左寄せのまま。PCは変えない。 */
+@media (max-width: 768px) {
+  main > section ~ section,
+  main > section ~ section * { text-align: center !important; }
+  main > section ~ section :is(li, li *, details, details *, table, table *, form, form *, input, textarea, select, .body, .body *) {
+    text-align: left !important;
+  }
+  /* サービス紹介の「01」などの番号：左上から中央上へ */
+  .supno { left: 50% !important; transform: translateX(-50%); }
+  /* ブログ一覧の分類ボタン：中央に並べる */
+  .catbar { justify-content: center; }
+}
