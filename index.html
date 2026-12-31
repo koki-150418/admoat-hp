@@ -23,6 +23,7 @@
 ['wheel','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(){stop=true;},{once:true,passive:true});});
 var t=setInterval(function(){if(stop||++n>40){clearInterval(t);return;}var e=document.getElementById(decodeURIComponent(h.slice(1)));if(!e||!e.offsetHeight)return;
 var top=e.getBoundingClientRect().top;if(Math.abs(top-80)>20){ok=0;window.scrollTo({top:window.scrollY+top-80,behavior:'instant'});}else if(++ok>=3){clearInterval(t);}},300);})();</script>
+<script src="/kaiseki.js" defer></script>
 </head>
 <body>
 <x-dc>
